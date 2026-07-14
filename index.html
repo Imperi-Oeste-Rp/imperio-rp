@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constituição Federal - Imperio Oeste RP</title>
+    
+    <!-- Tailwind CSS para estrutura responsiva limpa -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes clássicas western de alto padrão -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para ícones rústicos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tone.js para efeitos sonoros imersivos sem uso de arquivos de áudio externos -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-hover: #f3e5ab;
+            --dark-leather: #140d07;
+            --parchment: #fcf7ec;
+            --western-red: #8a1a1a;
+            --shadow-color: rgba(0, 0, 0, 0.9);
+        }
+
+        body {
+            background-color: #0c0806;
+            color: #ebdcb9;
+            font-family: 'Sarabun', sans-serif;
+            overflow-x: hidden;
+            background-image: linear-gradient(
+                180deg, 
+                rgba(12, 8, 6, 0.25) 0%, 
+                rgba(12, 8, 6, 0.75) 50%, 
+                rgba(12, 8, 6, 0.98) 100%
+            ), url('721956f30dee2f6c2d87307f69ea724d.jpg');
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .paper-grain {
+            position: relative;
+        }
+        .paper-grain::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            opacity: 0.06;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3e%3cfilter id='noise'%3e%3cfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3e%3c/filter%3e%3crect width='100%25' height='100%25' filter='url(%23noise)'/%3e%3c/svg%3e");
+        }
+
+        .glass-panel {
+            background: rgba(20, 13, 9, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(212, 175, 55, 0.15);
+            box-shadow: 0 25px 60px var(--shadow-color);
+        }
+
+        .parchment-panel {
+            background-color: var(--parchment);
+            background-image: radial-gradient(rgba(0,0,0,0.01) 1px, transparent 0);
+            background-size: 24px 24px;
+            color: #1c1410;
+            box-shadow: inset 0 0 60px rgba(138, 26, 26, 0.08), 0 15px 40px rgba(0,0,0,0.6);
+            border-left: 6px solid var(--western-red);
+        }
+
+        .western-font {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(138, 26, 26, 0.03);
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(138, 26, 26, 0.3);
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--western-red);
+        }
+
+        .active-category {
+            background: linear-gradient(90deg, rgba(138, 26, 26, 0.4) 0%, rgba(20, 13, 9, 0) 100%);
+            border-left: 4px solid var(--gold) !important;
+            color: var(--gold) !important;
+            text-shadow: 0 0 8px rgba(212,175,55,0.4);
+        }
+
+        .rule-card .rule-content {
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            overflow: hidden;
+        }
+
+        .rule-card.expanded .rule-content {
+            max-height: 600px;
+            opacity: 1;
+        }
+
+        .rule-card.expanded .rule-arrow {
+            transform: rotate(-180deg);
+            color: var(--western-red);
+        }
+
+        .search-highlight {
+            background: linear-gradient(180deg, rgba(212,175,55,0.4) 0%, rgba(212,175,55,0.2) 100%);
+            border-bottom: 1px dashed #b8931d;
+            padding: 0 2px;
+            border-radius: 2px;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .wanted-border {
+            border: 8px double #4a3621;
+            background-color: #f3e9d2;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.85);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .wanted-border:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(212, 175, 55, 0.15);
+            border-color: #d4af37;
+        }
+
+        .wanted-badge {
+            background: var(--western-red);
+            color: #fff;
+            letter-spacing: 3px;
+            font-weight: 900;
+            font-size: 13px;
+            padding: 4px 12px;
+            transform: rotate(-1.5deg);
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.25);
+        }
+
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .modal-active {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Canvas para faíscas de fogueira -->
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-3">
+        <button id="soundToggle" onclick="toggleMute()" class="w-10 h-10 rounded-full bg-stone-950/80 border border-[#d4af37]/30 text-[#d4af37] flex items-center justify-center hover:border-[#d4af37] transition-all" title="Alternar Sons">
+            <i id="soundIcon" class="fa-solid fa-volume-xmark"></i>
+        </button>
+    </div>
+
+    <header class="relative z-10 w-full pt-16 pb-10 px-4 text-center">
+        <span class="header-tag western-font text-xs font-bold uppercase tracking-[0.4em] text-[#d4af37]">
+            <i class="fa-solid fa-star-of-life mr-2"></i> Império Oeste RP <i class="fa-solid fa-star-of-life ml-2"></i>
+        </span>
+        <h1 class="western-font text-4xl md:text-6xl font-black text-white mt-3 uppercase drop-shadow-[0_4px_10px_rgba(0,0,0,0.95)]">
+            Constituição do Servidor
+        </h1>
+        <div class="flex items-center justify-center gap-4 my-4 max-w-md mx-auto">
+            <span class="h-[1px] bg-gradient-to-r from-transparent to-[#d4af37] flex-1"></span>
+            <span class="text-[#d4af37] text-lg">✦ ♦ ✦</span>
+            <span class="h-[1px] bg-gradient-to-l from-transparent to-[#d4af37] flex-1"></span>
+        </div>
+        <p class="serif-font italic text-[#ebdcb9] text-lg md:text-xl max-w-2xl mx-auto drop-shadow-[0_2px_5px_rgba(0,0,0,0.85)]">
+            "Na fronteira implacável, a lei é o único escudo dos homens de bem."
+        </p>
+    </header>
+
+    <main class="container mx-auto px-4 max-w-6xl relative z-10 mb-12 flex-1 flex flex-col">
+        
+        <div class="w-full mb-6 glass-panel rounded-lg p-4 flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div class="flex items-center gap-3 w-full md:max-w-md">
+                <i class="fa-solid fa-magnifying-glass text-[#d4af37] text-lg"></i>
+                <input type="text" id="ruleSearch" placeholder="Procure termos de lei... (Ex: RDM, Exploit, Fear)" 
+                    class="bg-transparent text-white border-b border-stone-700 focus:border-[#d4af37] outline-none py-1 w-full text-base placeholder-stone-500 transition-all">
+            </div>
+            <div class="text-xs text-stone-400 western-font uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-[#d4af37] text-[10px]"></i>
+                <span id="active-count" class="text-[#d4af37] font-bold">14</span> diretrizes ativas no painel
+            </div>
+        </div>
+
+        <div class="w-full rounded-xl overflow-hidden shadow-2xl border border-stone-800/80 flex flex-col lg:flex-row flex-1 min-h-[650px] glass-panel">
+            
+            <!-- ESQUERDA: MENU DO DIÁRIO (CATEGORIAS) -->
+            <aside class="w-full lg:w-1/3 bg-[#110b06]/98 border-b lg:border-b-0 lg:border-r border-stone-800 p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="western-font text-xs font-bold text-[#d4af37] uppercase tracking-[0.2em] mb-6 pb-2 border-b border-stone-800 flex items-center justify-between">
+                        <span>Índice de Leis</span>
+                        <i class="fa-solid fa-book-open"></i>
+                    </h3>
+                    
+                    <nav class="flex flex-col gap-2">
+                        <button onclick="changeCategory('all', this)" class="category-btn active-category flex items-center gap-4 w-full py-3.5 px-4 rounded text-left serif-font text-lg text-stone-300 hover:text-white border-l-2 border-transparent transition-all duration-200">
+                            <i class="fa-solid fa-scroll text-sm w-6 text-center"></i> Todas as Leis
+                        </button>
+                        <button onclick="changeCategory('geral', this)" class="category-btn flex items-center gap-4 w-full py-3.5 px-4 rounded text-left serif-font text-lg text-stone-300 hover:text-[#d4af37] border-l-2 border-transparent transition-all duration-200">
+                            <i class="fa-solid fa-gavel text-sm w-6 text-center"></i> Regras Gerais
+                        </button>
+                        <button onclick="changeCategory('rp', this)" class="category-btn flex items-center gap-4 w-full py-3.5 px-4 rounded text-left serif-font text-lg text-stone-300 hover:text-[#d4af37] border-l-2 border-transparent transition-all duration-200">
+                            <i class="fa-solid fa-user-shield text-sm w-6 text-center"></i> Regras de Roleplay
+                        </button>
+                        <button onclick="changeCategory('combate', this)" class="category-btn flex items-center gap-4 w-full py-3.5 px-4 rounded text-left serif-font text-lg text-stone-300 hover:text-[#d4af37] border-l-2 border-transparent transition-all duration-200">
+                            <i class="fa-solid fa-gun text-sm w-6 text-center"></i> Combate & Assaltos
+                        </button>
+                        <button onclick="changeCategory('leis', this)" class="category-btn flex items-center gap-4 w-full py-3.5 px-4 rounded text-left serif-font text-lg text-stone-300 hover:text-[#d4af37] border-l-2 border-transparent transition-all duration-200">
+                            <i class="fa-solid fa-scale-balanced text-sm w-6 text-center"></i> Leis & Economia
+                        </button>
+                        <button onclick="changeCategory('comunicacao', this)" class="category-btn flex items-center gap-4 w-full py-3.5 px-4 rounded text-left serif-font text-lg text-stone-300 hover:text-[#d4af37] border-l-2 border-transparent transition-all duration-200">
+                            <i class="fa-solid fa-bullhorn text-sm w-6 text-center"></i> Comunicação
+                        </button>
+                        <button onclick="changeCategory('punicoes', this)" class="category-btn flex items-center gap-4 w-full py-3.5 px-4 rounded text-left serif-font text-lg text-stone-300 hover:text-[#d4af37] border-l-2 border-transparent transition-all duration-200">
+                            <i class="fa-solid fa-handcuffs text-sm w-6 text-center"></i> Punições
+                        </button>
+                        <button onclick="changeCategory('faq', this)" class="category-btn flex items-center gap-4 w-full py-3.5 px-4 rounded text-left serif-font text-lg text-stone-300 hover:text-[#d4af37] border-l-2 border-transparent transition-all duration-200">
+                            <i class="fa-solid fa-circle-question text-sm w-6 text-center"></i> FAQ do Cidadão
+                        </button>
+                    </nav>
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-stone-900 hidden lg:block text-center">
+                    <i class="fa-solid fa-shield-halved text-stone-700 text-3xl mb-2"></i>
+                    <p class="western-font text-[10px] text-stone-500 uppercase tracking-widest">Selo de Justiça de Imperio Oeste</p>
+                </div>
+            </aside>
+
+            <!-- DIREITA: PERGAMINHO DE LEITURA DAS LEIS -->
+            <section class="w-full lg:w-2/3 parchment-panel p-6 md:p-8 flex flex-col justify-between h-[650px] overflow-y-auto custom-scroll paper-grain">
+                
+                <div class="rules-grid space-y-4" id="rulesContainer">
+                    
+                    <!-- REGRAS GERAIS -->
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="geral">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Gerais #1</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Respeito Mútuo</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Respeite todos os jogadores e membros da equipe. A convivência saudável garante um ambiente divertido de simulação e interação mútua. Atitudes tóxicas fora do personagem serão punidas.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="geral">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Gerais #2</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Preconceito e Assédio</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                É terminantemente proibido qualquer tipo de preconceito, discriminação, toxicidade extrema ou assédio moral ou sexual. Valorizamos a inclusão em nossa fronteira.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="geral">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Gerais #3</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Trapaças e Exploits</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Não utilize programas hackers, modificações de jogo fraudulentas, bugs de textura ou falhas do sistema para se beneficiar no mapa ou prejudicar outros.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="geral">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Gerais #4</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Contas Alternativas</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                O uso de contas alternativas para burlar suspensões, duplicar itens ou heranças no jogo de forma ilícita é estritamente proibido.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="geral">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Gerais #5</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Denúncias Falsas</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Forjar provas ou abrir tickets com o objetivo explícito de prejudicar um jogador inocente é considerado infração administrativa grave.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- REGRAS DE ROLEPLAY -->
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="rp">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Roleplay #1</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Valorização da Vida (Fear RP)</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Valorize a vida do seu colono acima de tudo. Se você for surpreendido desarmado ou sob a mira direta de facas ou armas, você deve render-se de forma realista.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="rp">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Roleplay #2</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Manter o RP</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Você deve manter o personagem vivo e ativo em todas as interações. Quebrar a imersão (falar termos técnicos do jogo no voice ou se desconectar de forma intencional no meio de uma ação) é severamente proibido.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="rp">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Roleplay #3</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Metagaming</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Misturar dados, informações coletadas ou fatos ocorridos fora do jogo (OOC - Discord, Lives, chats) para influenciar as ações do seu colono in-game é proibido.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="rp">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Roleplay #4</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Powergaming</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Executar ações humanamente impossíveis ou forçar mecânicas para ter vantagem indevida, desconsiderando totalmente a física e o realismo do RP.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="rp">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Roleplay #5</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">História Coerente</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Seu colono deve ter um desenvolvimento histórico lógico para o período do Velho Oeste, com aspirações, medos e atuações condizentes com a época.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- REGRAS DE COMBATE -->
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="combate">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Combate #1</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Motivo para Confronto</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Para iniciar qualquer combate armado, deve existir um contexto sólido e coerente de Roleplay previamente desenvolvido. Conflitos gratuitos ferem a simulação.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="combate">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Combate #2</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">RDM (Random Deathmatch)</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Agredir fisicamente ou disparar fatalmente contra colonos na fronteira sem qualquer motivo realista ou aviso verbal de rendição é considerado crime administrativo grave (RDM).
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- LEIS E ECONOMIA -->
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="leis">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Leis #1</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Atuação das Autoridades</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Xerifes, federais e delegados devem cumprir e agir estritamente conforme a jurisprudência regional. Abuso de poder, extorsão sem contexto criminoso e sentenças abusivas estão proibidos.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- COMUNICAÇÃO -->
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="comunicacao">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Comunicação #1</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Discussões OOC</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Discussões fora de personagem (OOC) em canais abertos, chats de voz ou texto são proibidas. Caso encontre problemas na ação de outros colonos, guarde as gravações e abra um chamado administrativo.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PUNIÇÕES -->
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="punicoes">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">Punições</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Gradação de Infrações</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                A aplicação de penalidades ao cidadão infrator obedecerá sempre ao bom senso da corte e à gravidade da conduta indevida:
+                            </p>
+                            <ul class="punishment-list mt-2 space-y-1 text-sm font-semibold text-stone-800 pl-4 list-disc">
+                                <li><strong>Advertência Verbal:</strong> Para equívocos leves e sem dolo em interações básicas de iniciantes.</li>
+                                <li><strong>Advertência Escrita:</strong> Documentada formalmente no cadastro de infrações da nossa comunidade.</li>
+                                <li><strong>Prisão Administrativa:</strong> Exílio temporário em área segregada de reabilitação no mapa.</li>
+                                <li><strong>Suspensão Temporária:</strong> Bloqueio total do passaporte pelo período de 1 a 7 dias terrestres.</li>
+                                <li><strong>Banimento Permanente:</strong> Cancelamento definitivo do direito de trânsito em nosso território.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- FAQ -->
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="faq">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">FAQ #1</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Como solicito suporte na fronteira?</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Acesse nosso quartel-general no Discord oficial do Imperio Oeste. Navegue até a central de atendimento no canal <strong>#tickets-suporte</strong> e abra uma requisição de socorro. Nossa equipe de xerifes/suportes estará pronta para responder.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="rule-card border-b border-stone-300/60 pb-3" data-cat="faq">
+                        <div class="rule-trigger cursor-pointer flex items-center justify-between py-2" onclick="toggleCard(this)">
+                            <div>
+                                <span class="rule-category-tag western-font text-xs uppercase font-extrabold text-[#8a1a1a]">FAQ #2</span>
+                                <h3 class="rule-title serif-font text-2xl font-bold text-[#1c1410] mt-1">Quais os limites para assaltos na fronteira?</h3>
+                            </div>
+                            <i class="fa-solid fa-chevron-down rule-arrow text-stone-500 text-sm transition-transform duration-300"></i>
+                        </div>
+                        <div class="rule-content">
+                            <p class="rule-description py-2 text-stone-800 text-base leading-relaxed text-justify">
+                                Assaltos e roubos a diligências, lojas ou colonos necessitam sempre de um valor inicial de segurança sob custódia do assaltado. É proibido extorquir absolutamente todo o dinheiro de um novato ou deixá-lo sem alimentos de sobrevivência.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-stone-300/40 text-center serif-font italic text-stone-500 text-sm">
+                    Fronteira do Império Oeste, 1899
+                </div>
+            </section>
+        </div>
+
+        <!-- ADMINISTRAÇÃO) -->
+        <section class="mt-16 w-full">
+            <div class="text-center mb-10">
+                <span class="western-font text-xs font-bold text-[#d4af37] tracking-[0.3em] uppercase">Gabinete de Administração</span>
+                <h2 class="western-font text-3xl md:text-5xl font-extrabold text-white uppercase mt-2">Mural da Administração</h2>
+                <div class="w-16 h-1 bg-[#d4af37] mx-auto mt-4"></div>
+                <p class="serif-font italic text-stone-400 text-sm mt-3">ADMINISTRAÇÃO</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Sócio 1: Karim -->
+                <div onclick="openDossier('karim')" class="wanted-border p-6 text-center rounded flex flex-col justify-between min-h-[300px] relative">
+                    <div>
+                        <div class="flex justify-center -mt-9 mb-4">
+                            <span class="wanted-badge western-font">DESENVOLVEDOR</span>
+                        </div>
+                    </div>
+                    
+                    <div class="my-4">
+                        <img class="w-24 h-24 rounded-full mx-auto border-4 border-[#8a1a1a] shadow-lg object-cover bg-stone-900" 
+                             src="https://i.postimg.cc/hPjhXLvD/349dc006dc1881196d0123358232124f.gif" alt="Avatar Karim">
+                    </div>
+
+                    <div>
+                        <h3 class="serif-font text-[#1c1410] text-2xl font-black">Karim</h3>
+                        <p class="western-font text-stone-600 text-[10px] uppercase font-bold tracking-widest">Desenvolvedor-Chefe</p>
+                    </div>
+                </div>
+
+                <!-- Sócio 2: Tio GG -->
+                <div onclick="openDossier('tiogg')" class="wanted-border p-6 text-center rounded flex flex-col justify-between min-h-[300px] relative">
+                    <div>
+                        <div class="flex justify-center -mt-9 mb-4">
+                            <span class="wanted-badge western-font">FOUNDER 01</span>
+                        </div>
+                    </div>
+                    
+                    <div class="my-4">
+                        <img class="w-24 h-24 rounded-full mx-auto border-4 border-[#8a1a1a] shadow-lg object-cover bg-stone-900" 
+                             src="https://i.postimg.cc/fTLCc7sN/Captura-de-tela-2026-07-14-172131.png" alt="Avatar Tio GG">
+                    </div>
+
+                    <div>
+                        <h3 class="serif-font text-[#1c1410] text-2xl font-black">Tio GG</h3>
+                        <p class="western-font text-stone-600 text-[10px] uppercase font-bold tracking-widest">Sócio-Fundador</p>
+                    </div>
+                </div>
+
+                <!-- Sócio 3: UkeyS -->
+                <div onclick="openDossier('ukeys')" class="wanted-border p-6 text-center rounded flex flex-col justify-between min-h-[300px] relative">
+                    <div>
+                        <div class="flex justify-center -mt-9 mb-4">
+                            <span class="wanted-badge western-font">FOUNDER</span>
+                        </div>
+                    </div>
+                    
+                    <div class="my-4">
+                        <img class="w-24 h-24 rounded-full mx-auto border-4 border-[#8a1a1a] shadow-lg object-cover bg-stone-900" 
+                             src="https://i.postimg.cc/fTLCc7sN/Captura-de-tela-2026-07-14-172131.png" alt="Avatar UkeyS">
+                    </div>
+
+                    <div>
+                        <h3 class="serif-font text-[#1c1410] text-2xl font-black">UkeyS</h3>
+                        <p class="western-font text-stone-600 text-[10px] uppercase font-bold tracking-widest">Sócio Administrador</p>
+                    </div>
+                </div>
+
+                <!-- Sócio 4: Dannyelson -->
+                <div onclick="openDossier('dannyelson')" class="wanted-border p-6 text-center rounded flex flex-col justify-between min-h-[300px] relative">
+                    <div>
+                        <div class="flex justify-center -mt-9 mb-4">
+                            <span class="wanted-badge western-font">FOUNDER</span>
+                        </div>
+                    </div>
+                    
+                    <div class="my-4">
+                        <img class="w-24 h-24 rounded-full mx-auto border-4 border-[#8a1a1a] shadow-lg object-cover bg-stone-900" 
+                             src="https://i.postimg.cc/fTLCc7sN/Captura-de-tela-2026-07-14-172131.png" alt="Avatar Dannyelson">
+                    </div>
+
+                    <div>
+                        <h3 class="serif-font text-[#1c1410] text-2xl font-black">Dannyelson</h3>
+                        <p class="western-font text-stone-600 text-[10px] uppercase font-bold tracking-widest">Sócio Administrador</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DIRETRIZES INTERNAS DA STAFF -->
+        <section class="mt-16 w-full glass-panel rounded-xl p-6 md:p-8 border border-stone-800 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-5 text-[#d4af37]">
+                <i class="fa-solid fa-gavel text-9xl"></i>
+            </div>
+            
+            <h3 class="western-font text-[#d4af37] text-xl font-bold uppercase tracking-widest mb-6 border-b border-stone-800 pb-4 flex items-center gap-3">
+                <i class="fa-solid fa-building-shield"></i> Conduta e Código de Honra Administrativo
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-stone-300">
+                <div class="space-y-4">
+                    <p class="serif-font italic text-lg text-stone-200">"Um oficial do Império Oeste jura solenemente proteger a liberdade e manter a ordem imposta pela nossa Constituição..."</p>
+                    <p class="text-sm text-stone-400 text-justify">Nossa equipe administrativa atua sob as mais estritas regras de conduta interna, de modo a resguardar a igualdade e o divertimento pacífico de toda a comunidade.</p>
+                </div>
+                
+                <ul class="space-y-3 text-sm text-stone-400">
+                    <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-star text-xs text-[#d4af37] mt-1"></i>
+                        <span><strong>Imparcialidade Total:</strong> Administradores in-game jogam sob os mesmos limites dos cidadãos, sendo proibidos de favorecer suas facções ou possuir regalias exclusivas.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-star text-xs text-[#d4af37] mt-1"></i>
+                        <span><strong>Atuação Pedagógica:</strong> Esclarecer dúvidas e guiar os novos colonos em seus primeiros passos é o pilar vital de nossa staff.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-star text-xs text-[#d4af37] mt-1"></i>
+                        <span><strong>Transparência Decisória:</strong> Todo cidadão tem pleno direito de recorrer amigavelmente sobre suas advertências por meio da central de justiça do Discord.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ DA FRONTEIRA -->
+    <footer class="w-full bg-[#070402] border-t border-stone-900 py-8 px-4 text-center text-xs text-stone-500 relative z-10">
+        <p class="western-font uppercase tracking-widest text-[#ebdcb9]/40 mb-2">© 2026 Império Oeste Roleplay</p>
+        <p class="max-w-xl mx-auto text-stone-600">
+            Firmeza nas rédeas, respeito mútuo aos colonos e que sua jornada se torne lenda.
+        </p>
+    </footer>
+
+    <!-- INTERATIVIDADE DO DOSSIÊ DE STAFF (MODAL HISTÓRICO - REMOVIDO RECOMPENSA) -->
+    <div id="dossierModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="relative max-w-lg w-full wanted-border p-8 rounded shadow-2xl overflow-hidden paper-grain">
+            <div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+                <i class="fa-solid fa-shield-halved text-[24rem] text-stone-900"></i>
+            </div>
+            
+            <button onclick="closeDossier()" class="absolute top-4 right-4 text-stone-700 hover:text-stone-900 text-xl font-bold transition-colors">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+
+            <div class="text-center pb-4 border-b-2 border-stone-400">
+                <h4 class="western-font text-stone-500 text-xs font-bold tracking-widest">FUNÇÃO</h4>
+                <h2 id="dossierTitle" class="serif-font text-4xl font-black text-stone-900 tracking-wide my-1">DOSSIÊ DO SUJEITO</h2>
+                <div class="inline-block bg-[#8a1a1a] text-white text-[11px] font-bold px-3 py-1 uppercase tracking-widest rounded rotate-[-1deg] my-2" id="dossierBadge">
+                    CLASSIFICADO
+                </div>
+            </div>
+
+            <div class="mt-6 text-stone-800 space-y-4">
+                <div class="flex gap-4 items-center">
+                    <img id="dossierImg" class="w-20 h-20 rounded border-2 border-stone-500 object-cover bg-stone-900" src="" alt="Dossier Avatar">
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-stone-500 font-bold">Identificação</p>
+                        <h3 id="dossierName" class="serif-font text-2xl font-bold text-stone-900 leading-tight">Nome Completo</h3>
+                        <p id="dossierRole" class="text-xs font-semibold text-[#8a1a1a] uppercase tracking-widest mt-1">Cargo Governamental</p>
+                    </div>
+                </div>
+
+                <div class="bg-stone-300/30 p-4 rounded border border-stone-400/40">
+                    <p class="text-xs uppercase tracking-wider text-stone-500 font-bold mb-1">DESCRIÇÃO</p>
+                    <p id="dossierCrime" class="serif-font italic text-stone-800 leading-relaxed text-justify">Carregando acusações...</p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 text-xs">
+                    <div>
+                        <span class="block text-stone-500 uppercase tracking-widest font-bold">STATUS</span>
+                        <span id="dossierStatus" class="font-extrabold text-[#8a1a1a] text-sm">ATIVO</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-stone-400/60 text-center text-[10px] text-stone-500 font-bold uppercase tracking-widest">
+                Autenticado pelo Tribunal do Império Oeste, 1899
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS DE INTERAÇÃO PREMIUM -->
+    <script>
+        // Configuração de Som usando Tone.js
+        let isMuted = true;
+        let metalSynth, paperSynth;
+
+        function initAudio() {
+            metalSynth = new Tone.MetalSynth({
+                frequency: 180,
+                envelope: { attack: 0.001, decay: 0.04 },
+                resonance: 1000,
+                volume: -10
+            }).toDestination();
+
+            paperSynth = new Tone.NoiseSynth({
+                noise: { type: 'pink' },
+                envelope: { attack: 0.002, decay: 0.1, sustain: 0 },
+                volume: -15
+            }).toDestination();
+        }
+
+        function playSound(type) {
+            if (isMuted) return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                if (type === 'click' && metalSynth) {
+                    metalSynth.triggerAttackRelease(0.01);
+                } else if (type === 'paper' && paperSynth) {
+                    paperSynth.triggerAttack();
+                }
+            } catch (e) {
+                console.log("Audio Error:", e);
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const soundIcon = document.getElementById('soundIcon');
+            if (isMuted) {
+                soundIcon.className = "fa-solid fa-volume-xmark";
+            } else {
+                soundIcon.className = "fa-solid fa-volume-high";
+                if (!metalSynth) initAudio();
+                playSound('click');
+            }
+        }
+
+        // CONTROLADORES DE FILTRO E BUSCA
+        const searchInput = document.getElementById('ruleSearch');
+        const countIndicator = document.getElementById('active-count');
+        const rulesContainer = document.getElementById('rulesContainer');
+        let activeCategory = 'all';
+
+        // Alternar visualização da diretriz (Accordion) com destaque
+        function toggleCard(trigger) {
+            const card = trigger.parentElement;
+            const wasExpanded = card.classList.contains('expanded');
+            
+            document.querySelectorAll('.rule-card').forEach(otherCard => {
+                if (otherCard !== card && otherCard.classList.contains('expanded')) {
+                    otherCard.classList.remove('expanded');
+                }
+            });
+
+            if (!wasExpanded) {
+                card.classList.add('expanded');
+                playSound('paper');
+            } else {
+                card.classList.remove('expanded');
+                playSound('click');
+            }
+        }
+
+        // Alterar categoria dinâmica
+        function changeCategory(categoryKey, element) {
+            activeCategory = categoryKey;
+            
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active-category');
+            });
+            
+            element.classList.add('active-category');
+            playSound('click');
+            filterLegislation();
+        }
+
+        // Motor de buscas inteligente com marca-texto
+        function filterLegislation() {
+            const text = searchInput.value.trim().toLowerCase();
+            const cards = rulesContainer.getElementsByClassName('rule-card');
+            let matchedCount = 0;
+
+            for (let i = 0; i < cards.length; i++) {
+                const card = cards[i];
+                const cardCategory = card.getAttribute('data-cat');
+                const titleElement = card.querySelector('.rule-title');
+                const descElement = card.querySelector('.rule-description');
+                
+                if (!card.dataset.originalTitle) {
+                    card.dataset.originalTitle = titleElement.innerText;
+                }
+                if (!card.dataset.originalDesc && descElement) {
+                    card.dataset.originalDesc = descElement.innerText;
+                }
+
+                const originalTitle = card.dataset.originalTitle;
+                const originalDesc = card.dataset.originalDesc || '';
+
+                const matchesCategory = (activeCategory === 'all' || cardCategory === activeCategory);
+                const matchesSearch = (!text || originalTitle.toLowerCase().includes(text) || originalDesc.toLowerCase().includes(text));
+
+                if (matchesCategory && matchesSearch) {
+                    card.style.display = 'block';
+                    matchedCount++;
+
+                    if (text) {
+                        const regex = new RegExp(`(${text})`, 'gi');
+                        titleElement.innerHTML = originalTitle.replace(regex, '<span class="search-highlight">$1</span>');
+                        if (descElement) {
+                            descElement.innerHTML = originalDesc.replace(regex, '<span class="search-highlight">$1</span>');
+                        }
+                    } else {
+                        titleElement.innerHTML = originalTitle;
+                        if (descElement) {
+                            descElement.innerHTML = originalDesc;
+                        }
+                    }
+                } else {
+                    card.style.display = 'none';
+                    card.classList.remove('expanded');
+                }
+            }
+
+            countIndicator.innerText = matchedCount;
+        }
+
+        searchInput.addEventListener('input', filterLegislation);
+
+        // DATA STORE DOS DOSSIÊS DO GABINETE DE ADMINISTRAÇÃO (REMOVIDO DADOS DE DINHEIRO)
+        const dossiers = {
+            karim: {
+                title: "EQUIPE DESENVOLVEDOR",
+                badge: "DESENVOLVEDOR",
+                name: "Karim",
+                role: "Desenvolvedor-Chefe",
+                image: "https://i.postimg.cc/hPjhXLvD/349dc006dc1881196d0123358232124f.gif",
+                crime: "Começei a desenvolver com meus 13 anos hoje com 17 tenho a oportunidade de trabalhar junto com Tio GG e seus Sócios!",
+                status: "JS,BECK-END,FRONT-END."
+            },
+            tiogg: {
+                title: "EQUIPE FUNDADOR",
+                badge: "FUNDADOR",
+                name: "Tio GG",
+                role: "Fhouder",
+                image: "https://i.postimg.cc/fTLCc7sN/Captura-de-tela-2026-07-14-172131.png",
+                crime: "DONO.",
+                status: "DESENVOLVEDOR"
+            },
+            ukeys: {
+                title: "EQUIPE FUNDADOR",
+                badge: "SÓCIO FUNDADOR",
+                name: "Du4rt3",
+                role: "Fhouder",
+                image: "https://i.postimg.cc/fTLCc7sN/Captura-de-tela-2026-07-14-172131.png",
+                crime: "Coo-Fhouder",
+                status: "GERENCIAMENTO"
+            },
+            dannyelson: {
+                title: "EQUIPE FUNDADOR",
+                badge: "SÓCIO FUNDADOR",
+                name: "Dannyelson",
+                role: "Coo-Fhouder",
+                image: "https://i.postimg.cc/fTLCc7sN/Captura-de-tela-2026-07-14-172131.png",
+                crime: "Coo-Fhouder",
+                status: "GERENCIAMENTO"
+            }
+        };
+
+
+        function openDossier(id) {
+            const data = dossiers[id];
+            if (!data) return;
+
+            document.getElementById('dossierTitle').innerText = data.title;
+            document.getElementById('dossierBadge').innerText = data.badge;
+            document.getElementById('dossierImg').src = data.image;
+            document.getElementById('dossierName').innerText = data.name;
+            document.getElementById('dossierRole').innerText = data.role;
+            document.getElementById('dossierCrime').innerText = data.crime;
+            document.getElementById('dossierStatus').innerText = data.status;
+
+            document.getElementById('dossierModal').classList.add('modal-active');
+            playSound('paper');
+        }
+
+        function closeDossier() {
+            document.getElementById('dossierModal').classList.remove('modal-active');
+            playSound('click');
+        }
+
+        // ANIMATION: Faíscas realistas de fogueira no Canvas
+        window.onload = function() {
+            const canvas = document.getElementById('particles-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let w = canvas.width = window.innerWidth;
+                let h = canvas.height = window.innerHeight;
+
+                const particles = [];
+                for (let i = 0; i < 50; i++) {
+                    particles.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h + h/2,
+                        size: Math.random() * 2.5 + 0.5,
+                        speedY: Math.random() * 0.7 + 0.1,
+                        speedX: (Math.random() - 0.3) * 0.3,
+                        opacity: Math.random() * 0.6 + 0.1,
+                        wiggle: Math.random() * 0.02
+                    });
+                }
+
+                function drawParticles() {
+                    ctx.clearRect(0, 0, w, h);
+                    for (let j = 0; j < particles.length; j++) {
+                        const p = particles[j];
+                        
+                        ctx.fillStyle = `rgba(212, 175, 55, ${p.opacity})`;
+                        ctx.shadowBlur = p.size * 3;
+                        ctx.shadowColor = "rgba(212, 175, 55, 0.4)";
+                        
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        p.y -= p.speedY;
+                        p.x += p.speedX + Math.sin(p.y * p.wiggle) * 0.2;
+
+                        if (p.y < 0) {
+                            p.y = h;
+                            p.x = Math.random() * w;
+                        }
+                    }
+                    requestAnimationFrame(drawParticles);
+                }
+
+                window.addEventListener('resize', function() {
+                    w = canvas.width = window.innerWidth;
+                    h = canvas.height = window.innerHeight;
+                });
+
+                drawParticles();
+            }
+        };
+    </script>
+</body>
+</html>
